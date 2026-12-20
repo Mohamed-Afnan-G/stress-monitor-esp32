@@ -44,7 +44,10 @@ web dashboard.
 
 \- ESP32 firmware that sends sensor data to the dashboard over WiFi
 
+## Dashboard Screenshots
 
+![Baseline phase](images/dashboard_baseline.png)
+![Stress phase](images/dashboard_stress.png)
 
 \## System Overview
 
