@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stress Monitor Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+
+<header>
+  <h1>🧠 Real-Time Stress Monitor</h1>
+  <div id="status">⚫ Connecting...</div>
+</header>
+
+<section class="controls">
+  <div class="control-row">
+    <label>Participant ID:</label>
+    <input id="pid-input" type="text" value="P001">
+    <button onclick="setParticipant()">Set</button>
+    <span id="pid-display">Participant: P001</span>
+  </div>
+
+  <div class="control-row">
+    <label>Phase:</label>
+    <button class="phase-btn active" onclick="setPhase('Baseline')">Baseline</button>
+    <button class="phase-btn" onclick="setPhase('Stroop')">Stroop</button>
+    <button class="phase-btn" onclick="setPhase('Recovery 1')">Recovery 1</button>
+    <button class="phase-btn" onclick="setPhase('Cold Pressor')">Cold Pressor</button>
+    <button class="phase-btn" onclick="setPhase('Recovery 2')">Recovery 2</button>
+    <button class="phase-btn" onclick="setPhase('Mental Arithmetic')">Mental Arith.</button>
+    <button class="phase-btn" onclick="setPhase('Recovery 3')">Recovery 3</button>
+  </div>
+
+  <div class="control-row">
+    <span id="phase-display">Phase: Baseline</span>
+    <button class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+  </div>
+</section>
+
+<section class="metrics">
+  <div class="card" id="card-hr">
+    <div class="card-label">Heart Rate</div>
+    <div class="card-value" id="val-hr">--</div>
+    <div class="card-unit">BPM</div>
+  </div>
+
+  <div class="card" id="card-spo2">
+    <div class="card-label">SpO₂</div>
+    <div class="card-value" id="val-spo2">--</div>
+    <div class="card-unit">%</div>
+  </div>
+
+  <div class="card" id="card-sdnn">
+    <div class="card-label">SDNN</div>
+    <div class="card-value" id="val-sdnn">--</div>
+    <div class="card-unit">ms</div>
+  </div>
+
+  <div class="card" id="card-rmssd">
+    <div class="card-label">RMSSD</div>
+    <div class="card-value" id="val-rmssd">--</div>
+    <div class="card-unit">ms</div>
+  </div>
+
+  <div class="card" id="card-lfhf">
+    <div class="card-label">LF/HF</div>
+    <div class="card-value" id="val-lfhf">--</div>
+    <div class="card-unit">ratio</div>
+  </div>
+
+  <div class="card" id="card-msi">
+    <div class="card-label">MSI</div>
+    <div class="card-value" id="val-msi">--</div>
+    <div class="card-unit" id="val-msi-label">--</div>
+  </div>
+
+  <div class="card" id="card-temp">
+    <div class="card-label">Skin Temp</div>
+    <div class="card-value" id="val-temp">--</div>
+    <div class="card-unit">°C</div>
+  </div>
+
+  <div class="card" id="card-amb">
+    <div class="card-label">Ambient</div>
+    <div class="card-value" id="val-amb">--</div>
+    <div class="card-unit" id="val-humidity">--%RH</div>
+  </div>
+</section>
+
+<section class="charts">
+  <div class="chart-box">
+    <h3>Heart Rate Trend</h3>
+    <canvas id="chart-hr"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>SDNN Trend</h3>
+    <canvas id="chart-sdnn"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>LF/HF Ratio Trend</h3>
+    <canvas id="chart-lfhf"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>MSI Stress Index</h3>
+    <canvas id="chart-msi"></canvas>
+  </div>
+  <div class="chart-box">
+    <h3>Skin Temperature</h3>
+    <canvas id="chart-temp"></canvas>
+  </div>
+</section>
+
+<section class="log-section">
+  <h3>📋 Session Log</h3>
+  <div id="log-box"></div>
+</section>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

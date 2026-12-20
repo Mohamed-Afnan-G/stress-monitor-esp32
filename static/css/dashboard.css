@@ -1,0 +1,246 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0d1117;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: #1f3864;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #2e75b6;
+}
+
+header h1 {
+  font-size: 22px;
+  color: #ffffff;
+}
+
+#status {
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #333;
+}
+
+/* CONTROLS */
+.controls {
+  background: #161b22;
+  padding: 15px 25px;
+  border-bottom: 1px solid #333;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.control-row label {
+  color: #8b949e;
+  font-size: 13px;
+  min-width: 90px;
+}
+
+#pid-input {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background: #0d1117;
+  color: white;
+  width: 80px;
+}
+
+.control-row button {
+  padding: 6px 14px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  background: #21262d;
+  color: #ffffff;
+  transition: 0.2s;
+}
+
+.control-row button:hover {
+  background: #2e75b6;
+}
+
+.phase-btn.active {
+  background: #2e75b6;
+  color: white;
+}
+
+.export-btn {
+  background: #1d6a3a !important;
+  color: white !important;
+  padding: 6px 16px !important;
+}
+
+.export-btn:hover {
+  background: #2ea84f !important;
+}
+
+#phase-display {
+  color: #2e75b6;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#pid-display {
+  color: #8b949e;
+  font-size: 13px;
+}
+
+/* METRIC CARDS */
+.metrics {
+  display: grid;
+  grid-template-columns: 
+    repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  padding: 20px 25px;
+}
+
+.card {
+  background: #161b22;
+  border: 2px solid #30363d;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+
+.card:hover {
+  border-color: #2e75b6;
+}
+
+.card-label {
+  font-size: 12px;
+  color: #8b949e;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.card-unit {
+  font-size: 12px;
+  color: #8b949e;
+}
+
+/* STRESS COLORS */
+.stress-high {
+  border-color: #e74c3c !important;
+}
+
+.stress-high .card-value {
+  color: #e74c3c;
+}
+
+.stress-normal {
+  border-color: #2ecc71 !important;
+}
+
+.stress-normal .card-value {
+  color: #2ecc71;
+}
+
+.stress-medium {
+  border-color: #f39c12 !important;
+}
+
+/* CHARTS */
+.charts {
+  display: grid;
+  grid-template-columns: 
+    repeat(auto-fit, minmax(350px, 1fr));
+  gap: 15px;
+  padding: 0 25px 20px;
+}
+
+.chart-box {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.chart-box h3 {
+  font-size: 13px;
+  color: #8b949e;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+canvas {
+  max-height: 180px;
+}
+
+/* SESSION LOG */
+.log-section {
+  margin: 0 25px 25px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.log-section h3 {
+  font-size: 14px;
+  color: #8b949e;
+  margin-bottom: 10px;
+}
+
+#log-box {
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.log-entry {
+  padding: 4px 0;
+  border-bottom: 1px solid #21262d;
+}
+
+.log-entry.phase {
+  color: #2e75b6;
+  font-weight: bold;
+}
+
+.log-entry.alert {
+  color: #e74c3c;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 3px;
+}
